@@ -1,11 +1,10 @@
 import socket
 import protocol
-from request_handlers import recv_exact
 
 HEADER = 13
 PORT = 5050
 VERSION  = 1
-num = 221
+num = 228
 
 SERVER = "127.0.0.1"
 ADDR = (SERVER, PORT)
@@ -36,26 +35,23 @@ login_header = protocol.pack_header(1,len(login_body),protocol.LOGIN,1,"abcd123"
 
 send(login_header)
 send(login_body)
-
 response_header = protocol.get_server_header(recv_exact(HEADER))
 response_body = protocol.unpack_body(recv_exact(response_header["length"]))
 
+print("LOGIN response header:", response_header)
+print("LOGIN response body:", response_body)
+
 if response_header["msg_type"] != protocol.OK_ACK:
-    raise RuntimeError(
-        f"Login rejected with ack {response_header['msg_type']}; no session token returned"
-    )
+    raise RuntimeError("LOGIN did not receive OK_ACK")
 
 token = response_body["token"]
-
-print(response_header)
-print(response_body)
 
 print("==============================HEARTBEAT====================================")
 
 heartbeat_header = protocol.pack_header(VERSION,0,protocol.HEARTBEAT,2,token)
 send(heartbeat_header)
-beat_res_header = protocol.get_server_header(client.recv(HEADER))
-beat_res_body = protocol.unpack_body(client.recv(beat_res_header["length"]))
+beat_res_header = protocol.get_server_header(recv_exact(HEADER))
+beat_res_body = protocol.unpack_body(recv_exact(beat_res_header["length"]))
 
 print(beat_res_header)
 print(beat_res_body)
