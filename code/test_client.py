@@ -4,7 +4,7 @@ import protocol
 HEADER = 13
 PORT = 5050
 VERSION  = 1
-num = 225
+num = 228
 
 SERVER = "127.0.0.1"
 ADDR = (SERVER, PORT)
