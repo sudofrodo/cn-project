@@ -1,15 +1,14 @@
 import sqlite3
 
 def get_connection():
-    return sqlite3.connect("exam.db")
+    return sqlite3.connect("exam.db" , isolation_level=None)
 
 
 def init_db():
-
     conn = get_connection()
     c = conn.cursor()
     c.execute("PRAGMA foreign_keys = ON")
-    c.execute("PRAGMA synchronous=NORMAL")
+    c.execute("PRAGMA synchronous=FULL")
     c.execute("PRAGMA journal_mode=WAL")
 
 
@@ -41,7 +40,6 @@ def init_db():
         submitted_at TEXT DEFAULT (datetime('now')),
         FOREIGN KEY (student_id) REFERENCES students(student_id)
     )""")
-
 
     c.close()
 
@@ -96,14 +94,15 @@ def get_stored_answers(student_id):
 
 
 
-if __name__ == "__main__":
-    init_db()
+# if __name__ == "__main__":
+#     init_db()
     #insert_student({"student_id": "SP25-BSE-082", "name": "Muhammad Athar"})
-    conn = get_connection()
-    c = conn.cursor()
+    # conn = get_connection()
+    # c = conn.cursor()
     # c.execute("SELECT * FROM students")
     #c.execute("SELECT * FROM sessions")
     #c.execute("SELECT * FROM answers")
-    c.execute("SELECT * FROM submission")
-    print(c.fetchall())
+    # c.execute("SELECT * FROM submission")
+    # print(c.fetchall())
+    
 

@@ -4,7 +4,7 @@ import protocol
 HEADER = 13
 PORT = 5050
 VERSION  = 1
-num = 215
+num = 225
 
 SERVER = "127.0.0.1"
 ADDR = (SERVER, PORT)
@@ -127,3 +127,9 @@ resume_res_header = protocol.get_server_header(recv_exact(HEADER))
 resume_res_body = protocol.unpack_body(recv_exact(resume_res_header["length"]))
 print(resume_res_header)
 print(resume_res_body)
+
+print("=============================DISCONNECT===================================================")
+disconnect_header = protocol.pack_header(VERSION,0,protocol.DISCONNECT,12,token)
+send(disconnect_header)
+disconnect_res_header = protocol.get_server_header(recv_exact(HEADER))
+print(disconnect_res_header)

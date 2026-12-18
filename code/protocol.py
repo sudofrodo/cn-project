@@ -10,6 +10,9 @@ SUBMIT = 500
 RESUME = 600
 DISCONNECT = 700
 
+EXAM_TIMER_ACK = 401
+NOT_STARTED = 402
+EXAM_ENDED = 403
 ACK = 1000
 OK_ACK = 900
 SUBMIT_ACK = 950
@@ -62,6 +65,8 @@ def pack_ack_body(msg_type,time,**kwargs) -> bytes:
         ack_dict.update({"num_saves_held": kwargs["num_saves_held"]})
     if msg_type == RESUME:
        ack_dict.update({"sequence_held": kwargs["sequence_held"]})
+    if "ended" in kwargs:
+        ack_dict["ended"] = kwargs["ended"]
     data = json.dumps(ack_dict).encode()
     return data
 
